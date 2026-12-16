@@ -4,6 +4,7 @@
 [[ true ]] 2> /dev/null || return
 
 ## https://github.com/fumiyas/home-commands/blob/master/s
-if [[ -n ${START_WD-} ]]; then
+if [[ -n ${START_WD-} && -d $START_WD ]]; then
   cd "$START_WD"
+  unset START_WD
 fi
