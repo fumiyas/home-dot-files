@@ -1,11 +1,7 @@
 #!/bin/sh
 
 UNAME=$(uname)
-HOSTNAME=$(hostname|sed 's/\..*//')
-if [ "$UNAME" = "SunOS" ]; then
-  UVER=$(uname -r)
-  UNAME="$UNAME$(expr $UVER : '\(.\).*')"
-fi
+HOSTNAME=$(uname -n | sed 's/\..*//')
 
 export XDG_CONFIG_HOME="$HOME/.config"
 
