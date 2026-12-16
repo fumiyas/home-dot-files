@@ -37,7 +37,8 @@ fi
 export JQ_COLORS='2;34'
 
 ## Remove "exec " if script should continue after this command. [SC2093]
-export SHELLCHECK_OPTS='--exclude=SC2093'
+## Prefer [ p ] && [ q ] as [ p -a q ] is not well defined. [SC2166]
+export SHELLCHECK_OPTS='--exclude=SC2093,SC2166'
 
 if lsmod 2>/dev/null |grep '^vboxdrv ' >/dev/null; then
   ## Linux KVM cannot run with another hypervisor, such as VirtualBox
