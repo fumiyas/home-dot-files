@@ -625,21 +625,15 @@ if type amixer >/dev/null 2>&1; then
   for n in 0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100; do
     alias2 "v$n" "amixer sset Master $n%"
   done
+  unset n
 fi
 
-unset _backlight
 if type brightnessctl >/dev/null 2>&1; then
-  _backlight="brightnessctl set %d%%"
-elif type xbacklight >/dev/null 2>&1; then
-  _backlight="xbacklight -set %d"
-fi
-if [ -n "$_backlight" ]; then
-  for n in 0 1 2 3 4 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100; do
-    [ $n -lt 1 ] && _v="1" || _v="$n"
-    alias2 "b$n" "$(printf "$_backlight" "$_v")"
+  for n in 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75 80 85 90 95 100; do
+    alias2 "b$n" "brightnessctl set $n%"
   done
+  unset n
 fi
-unset _backlight v
 
 ## GNU compatibility
 ## ======================================================================
